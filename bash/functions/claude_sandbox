@@ -1,0 +1,13 @@
+# cs - Launch a Claude Code sandbox session in the current directory
+function cs {
+  local sandbox_dir="${CLAUDE_SANDBOX_DIR:-$HOME/code/claude_sandbox}"
+  local project_name
+  project_name="$(basename "$(pwd)")"
+  docker compose \
+    --project-directory "$sandbox_dir" \
+    run --rm -it \
+    -v "$(pwd):/$project_name" \
+    -w "/$project_name" \
+    sandbox \
+    claude "$@"
+}
